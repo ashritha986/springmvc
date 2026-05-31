@@ -1,0 +1,34 @@
+
+package com.learn.springmvc.gui;
+
+import com.learn.springmvc.service.HelloWorldService;
+
+import com.dragome.guia.GuiaVisualActivity;
+import com.dragome.guia.components.VisualButtonImpl;
+import com.dragome.guia.components.VisualLabelImpl;
+import com.dragome.guia.components.interfaces.VisualButton;
+import com.dragome.guia.components.interfaces.VisualComponent;
+import com.dragome.guia.components.interfaces.VisualLabel;
+import com.dragome.guia.events.listeners.interfaces.ClickListener;
+import com.dragome.web.annotations.PageAlias;
+
+@PageAlias(alias= "hello-world")
+public class HelloWorldPage extends GuiaVisualActivity
+{
+	HelloWorldService helloWorldService= serviceFactory.createSyncService(HelloWorldService.class);
+
+	public void build()
+	{
+		final VisualLabel<String> label= new VisualLabelImpl<String>("message");
+		final VisualButton button= new VisualButtonImpl("button", new ClickListener()
+		{
+		    public void clickPerformed(VisualComponent aVisualComponent)
+		    {
+			label.setValue(helloWorldService.getGreetingsFor("World"));
+		    }
+		});
+		
+		mainPanel.addChild(label);
+		mainPanel.addChild(button);
+	}
+}
